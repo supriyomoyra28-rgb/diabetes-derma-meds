@@ -142,7 +142,7 @@ test('Static Constraints: Zero prices (₹), zero formFilter, valid 598-brand da
   assert.equal(html.includes('formFilter'), false, 'All Forms filter must remain permanently removed');
 
   const { api } = createAppSandbox();
-  assert.equal(api.MEDICINES.length, 739, 'Expected 739 unique verified brands');
+  assert.equal(api.MEDICINES.length, 1500, 'Expected 1500 unique verified Tier-1 brands in v18');
 
   const ids = new Set();
   for (const m of api.MEDICINES) {
@@ -375,4 +375,13 @@ test('13. Dermatology specialty covers all 9 forms with indications & pregnancy 
   // Dermatology Bengali & form search check
   api.state.search = 'ব্রণ';
   assert.ok(api.getFilteredMedicines().some(m => m.specialty === 'Dermatology'), 'Bengali acne search must match Dermatology');
+});
+
+test('14. v18 Indian Medicine Dataset DDI enrichment, pagination, and MIT attribution', () => {
+  const { api } = createAppSandbox();
+  assert.equal(api.state.pageLimit, 60, 'Smart pagination must default to 60 cards');
+  const ddiCount = api.MEDICINES.filter(m => Array.isArray(m.ddi) && m.ddi.length > 0).length;
+  assert.ok(ddiCount >= 100, `Expected >=100 brands with verified DDI, got ${ddiCount}`);
+  assert.ok(html.includes('Junioralive/Indian-Medicine-Dataset'), 'Must include MIT attribution');
+  assert.ok(html.includes('loadExtendedTier1Db'), 'Must wire lazy Extended DB loader');
 });

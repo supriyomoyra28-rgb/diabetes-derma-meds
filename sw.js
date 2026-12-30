@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diabderma-meds-v17.0';
+const CACHE_NAME = 'diabderma-meds-v18.0';
 const CORE_ASSETS = [
   './',
   './index.html',

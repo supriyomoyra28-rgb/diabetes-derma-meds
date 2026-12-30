@@ -1,7 +1,7 @@
 {
   "name": "Diabetes & Dermatology Medicines",
   "short_name": "DiabDerma Rx",
-  "description": "739 verified Tier-1 Indian brands across Diabetes, HTN, Dyslipidemia, Cardiology, and Dermatology with clinical indications, safety guards, and DiaGuide India 2-way sync.",
+  "description": "1,500 built-in + 8,279 offline-cached Tier-1 Indian brands across Diabetes, HTN, Dyslipidemia, Cardiology, and Dermatology with verified Drug-Drug Interactions, safety guards, and DiaGuide India 2-way sync.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
